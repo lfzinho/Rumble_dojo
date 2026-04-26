@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rumble Dojo - Pose Trainer</title>
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header">
+        <h1>Rumble Dojo</h1>
+        <p class="subtitle">Master Your Movements</p>
+      </header>
+
+      <main class="main-content">
+        <!-- Video / Canvas Feed -->
+        <section class="video-section">
+          <div class="video-wrapper">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="output_canvas"></canvas>
+            
+            <!-- Loading indicator overlay -->
+            <div id="loading-overlay" class="overlay active">
+              <div class="spinner"></div>
+              <p>Loading Pose Landmarker...</p>
+            </div>
+            <div id="status-overlay" class="overlay status-banner hidden">
+               <span id="status-text">Ready</span>
+            </div>
+          </div>
+          
+          <div class="controls-row">
+            <div class="slider-group">
+              <label for="strictness-slider">Match Strictness (Lower = Stricter): <span id="strictness-val">0.15</span></label>
+              <input type="range" id="strictness-slider" min="0.05" max="0.5" step="0.01" value="0.15" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Sidebar Panel for Record / Train -->
+        <aside class="sidebar">
+          
+          <!-- Mode Toggle -->
+          <div class="mode-toggle">
+            <button id="btn-mode-record" class="mode-btn active">Record Move</button>
+            <button id="btn-mode-train" class="mode-btn">Train Mode</button>
+          </div>
+
+          <!-- Record Panel -->
+          <div id="panel-record" class="panel active">
+            <h2>Record a New Move</h2>
+            <p class="help-text">Set a "Record Gesture", then use it to trigger your Start and End poses hands-free!</p>
+            
+            <div class="form-group">
+              <label for="move-name">Move Name:</label>
+              <input type="text" id="move-name" placeholder="e.g. Earth Pillar" />
+            </div>
+
+            <div class="record-steps">
+              <div class="step" style="border-bottom: 2px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 0.5rem;">
+                <button id="btn-capture-gesture" class="action-btn" disabled>Set Record Gesture</button>
+                <span id="gesture-pose-status" class="status-indicator">Not set</span>
+              </div>
+              
+              <p class="help-text" style="font-size: 0.8rem; margin-bottom: 1rem;">Perform your gesture to automatically trigger these captures.</p>
+
+              <div class="step">
+                <button id="btn-capture-start" class="action-btn" disabled>Capture Start Pose</button>
+                <span id="start-pose-status" class="status-indicator">Not captured</span>
+              </div>
+              <div class="step">
+                <button id="btn-capture-end" class="action-btn" disabled>Capture End Pose</button>
+                <span id="end-pose-status" class="status-indicator">Not captured</span>
+              </div>
+            </div>
+
+            <button id="btn-save-move" class="action-btn primary" disabled>Save Move</button>
+          </div>
+
+          <!-- Train Panel -->
+          <div id="panel-train" class="panel hidden">
+            <h2>Training Dojo</h2>
+            <p class="help-text">Perform any saved move. Start in its initial pose, then transition to the end pose!</p>
+
+            <div class="saved-moves-section">
+              <h3>Session Moves</h3>
+              <ul id="saved-moves-list" class="moves-list">
+                <li class="empty-list">No moves saved yet.</li>
+              </ul>
+              
+              <h3 style="margin-top: 1.5rem;">Permanent Moves</h3>
+              <ul id="permanent-moves-list" class="moves-list">
+                <li class="empty-list">No permanent moves.</li>
+              </ul>
+            </div>
+            
+            <div class="execution-log">
+              <h3>Execution Log</h3>
+              <ul id="log-list">
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
